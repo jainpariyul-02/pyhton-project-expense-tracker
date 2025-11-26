@@ -1,0 +1,312 @@
+
+
+1. What are Python's key features? 
+->Python's key features include being easy to read and use, having a large standard library, supporting multiple programming paradigms (like OOP and procedural), being dynamically typed, and being interpreted.
+
+2. Explain the difference between is and == operators. 
+->The == operator checks for equality of value (Do the objects contain the same data?). The is operator checks for identity (Are the two variables pointing to the exact same object in memory?).
+
+3. What is the use of self in Python classes? 
+
+->self is the first parameter passed to any instance method of a class. It acts as a reference to the instance of the class itself, allowing you to access variables (attributes) and methods belonging to that specific instance.
+
+4. What is a Python decorator and where can it be used? 
+
+->A Python decorator is a function that takes another function as an argument, extends its functionality without explicitly modifying its source code, and returns the modified function. They are commonly used in:
+
+1.Web Frameworks: Defining routes (e.g., @app.route('/home') in Flask).
+
+2.Logging/Debugging: Adding logging or timing functions to methods.
+
+3.Permissions: Checking user authentication (e.g., @login_required).
+
+
+5. What are Python's data types?Give examples. 
+->Python's data types include:
+a)Numeric: int (10), float (10.5).
+
+b)Sequence: str ("hello"), list ([1, 2, 3]), tuple ((1, 2)).
+
+c)Mapping: dict ({'key': 'value'}).
+
+d)Set: set ({1, 2, 3}).
+
+e)Boolean: bool (True/False).
+
+6. What is the difference between a list, tuple, and set? 
+
+->*List: Mutable (changeable), ordered, defined by square brackets [].
+
+*Tuple: Immutable (unchangeable), ordered, defined by parentheses ().
+
+*Set: Mutable, unordered, stores only unique elements, defined by curly braces {}.
+
+
+7. What is list comprehension?Give an example. 
+->List comprehension is a concise and efficient way to create lists in a single line of code.
+
+Example: Creating a list of squares from 0 to 4:
+
+Python
+squares = [x*x for x in range(5)]  # Output: [0, 1, 4, 9, 16] 
+
+8. How does Python manage memory? 
+->Python manages memory using a private heap space that holds all objects and data structures. The memory management system includes a Garbage Collector that automatically reclaims memory from objects that are no longer being used.
+
+9. What is the difference between shallow copy and deep copy? 
+->*Shallow Copy: Creates a new object but inserts references to the original nested objects. If a nested object is modified, both the original and the shallow copy will see the change.
+*Deep Copy: Creates a new object and recursively inserts copies of all nested objects. Changes made to the deep copy do not affect the original object.
+
+10. Explain method overloading and overriding in Python. 
+->*Method Overloading: Defining multiple methods in the same class with the same name but different parameters. Python does not natively support true method overloading; it simply uses the last defined function.
+*Method Overriding: Redefining a method in a child class that is already defined in its parent class. This allows the child class to provide a specific implementation of a method.
+
+11. What are *args and **kwargs? 
+->They are special syntax used in function definitions to handle variable numbers of arguments:
+*args: Used to pass a variable number of non-keyword (positional) arguments to a function, which are received as a tuple.
+**kwargs: Used to pass a variable number of keyword (named) arguments to a function, which are received as a dictionary.
+
+12. What are lambda functions? 
+->Lambda functions (or anonymous functions) are small, single-expression functions that do not have a formal name (like def). They are defined using the lambda keyword and are generally used for simple, short operations.
+
+13. What is the difference between @staticmethod and @classmethod? 
+->Both decorators are used for methods associated with a class, but they handle different arguments:
+@classmethod: Takes the class itself as the first argument (conventionally named cls). It can access and modify class state.
+@staticmethod: Takes no mandatory arguments like self or cls. It cannot modify class or instance state and is simply a regular function logically grouped within the class namespace.
+
+14. How does exception handling work in Python? 
+->Exception handling works using try-except blocks:
+
+*The try block contains code that might raise an exception (error).
+*The except block defines the code to execute if a specific exception occurs, preventing the program from crashing.
+*Optional blocks include else (runs if no exception occurred) and finally (runs cleanup code regardless of whether an exception occurred).
+
+
+15. What is a generator?How is it different from a normal function? 
+->*Generator: A function that uses the yield keyword instead of return. It creates an iterator that produces values one at a time, allowing iteration to be paused and resumed.
+*Difference: A normal function executes completely and returns a single value. A generator returns a generator object and pauses execution state, conserving memory, especially when dealing with large datasets or infinite sequences.
+File Handling, Data, and Automation
+
+16. How do you read and write a CSV file in Python? 
+->The most common way is using the Pandas library:
+
+*Read: df = pandas.read_csv('filename.csv').
+
+*Write: df.to_csv('new_file.csv', index=False). Alternatively, you can use the built-in csv module.
+
+17. How can you parse and manipulate Excel files using Python? 
+->Excel files (like .xlsx) can be parsed and manipulated using Python libraries like Pandas. Pandas can read Excel files into DataFrames using pd.read_excel('file.xlsx'). Specific manipulation and report generation are often done using libraries like openpyxl.
+
+18. What is openpyxl used for? 
+->openpyxl is a Python library primarily used to read, write, and modify Excel files (.xlsx format). It is often used for generating reports, adding styling, or creating charts within Excel files.
+
+19. How would you extract text from a PDF file? 
+->Text can be extracted from a PDF file using specialized libraries such as PyMuPDF or pdfplumber. These tools are necessary to read the structure of the PDF and extract content reliably.
+
+20. How do you handle large files efficiently in Python? 
+->Large files are handled efficiently by avoiding loading the entire file into memory at once:
+
+*Iteration: Looping through the file line by line (using generators).
+
+*Pandas: Using the chunksize parameter in pd.read_csv() to process the file in manageable segments.
+
+21. How do you validate file types before uploading? 
+->File types can be validated by checking the file's extension (simple check) , or more securely, by examining the file's MIME type or magic number (header bytes) to ensure the file contents match the declared type.
+
+22. What are some common libraries for handling Excel in Python? 
+
+->Common libraries for handling Excel in Python include:
+
+*Pandas: For reading and writing data efficiently.
+*openpyxl: For detailed reading, writing, and styling of .xlsx files.
+*xlrd and xlwt: Older libraries often used for reading and writing .xls files.
+
+23. How can you merge multiple CSVs into one file? 
+->The most effective way is using Pandas:
+
+*Read each CSV file into a separate DataFrame using pd.read_csv().
+
+*Use pd.concat() to combine the DataFrames vertically into a single DataFrame.
+Write the result to a new file using df.to_csv('merged_file.csv').
+
+24. How do you generate reports from data using Python? 
+-*Reports are generated by:
+
+*Data Processing: Using Pandas to clean, analyze, group, and calculate summary statistics.
+*Visualization: Using Matplotlib or Plotly to create charts and graphs.
+
+Output Formatting: Exporting the results to structured formats like Excel (using openpyxl), PDF, or HTML.
+
+25. How would you automate a PDF-to-audio converter in Python? 
+->Automation involves these key steps:
+
+*Text Extraction: Using libraries like PyMuPDF to extract text from the PDF.
+
+*Text-to-Speech (TTS): Using a library like pyttsx3 (for offline conversion) or gTTS (Google Text-to-Speech, which needs internet access) to convert the extracted text into spoken audio.
+
+Audio Output: Playing the audio or saving it as an MP3 file.
+
+Web Development and APIs
+26. How do you call an API using Python? 
+->APIs are typically called using the requests library. You use requests.get() to retrieve data or requests.post() to send data.
+
+27. What is the difference between GET, POST, PUT, and DELETE in REST APIs? 
+->These are the four fundamental HTTP methods used to manage resources in a REST API:
+
+
+*GET: Read/Retrieve data from a specified resource.
+*POST: Create a new resource on the server.
+*PUT: Update/Replace an existing resource entirely.
+*DELETE: Remove/Delete a specified resource.
+
+28. How do you build a REST API using Flask or FastAPI? 
+->You build a REST API by:
+
+*Framework Setup: Importing and initializing Flask or FastAPI.
+
+*Routing: Using the framework's decorators (e.g., @app.route in Flask) to map specific URL paths (routes) and HTTP methods (GET, POST) to Python functions.
+
+*Data Handling: Using the framework to access incoming JSON data and returning the response data as JSON.
+
+29. What is the role of Postman in API development? 
+
+->Postman is a graphical tool used to test and document APIs. It allows developers to easily craft and send custom HTTP requests (POST, PUT, DELETE) to the API endpoints and inspect the responses (status codes, response bodies).
+
+30. How do you handle API authentication (e.g., token)? 
+
+->API authentication is commonly handled by:
+
+*Token-based Auth: The client sends an access token (a long, unique string) in the HTTP Header of every request (usually in the Authorization header).
+
+The server verifies the token against the user database or a security service to ensure the request is authorized.
+
+31. What are the benefits of using FastAPI over Flask? 
+->FastAPI offers several benefits over Flask:
+
+*Speed: FastAPI is built for high performance (asynchronous and non-blocking), making it significantly faster.
+
+*Type Hinting: It enforces standard Python type hints, improving code quality and providing automatic data validation.
+
+*Automatic Docs: It automatically generates interactive API documentation (Swagger UI/ReDoc).
+
+32. What is Selenium and how does it work? 
+->Selenium is a framework primarily used for automating web browsers. It works by launching a real browser instance (like Chrome or Firefox) and sending commands to it to simulate human actions, such as clicking buttons, filling forms, and scrolling.
+
+33. How would you use BeautifulSoup for web scraping? 
+->To use BeautifulSoup for web scraping:
+
+*Use the requests library to fetch the HTML content of a webpage.
+
+*Create a BeautifulSoup object by parsing the HTML string.
+
+*Use methods like find() or find_all() to search for specific HTML tags, classes, or IDs that contain the desired data.
+
+*Extract the pure text content using the .text attribute.
+
+34. How do you automate sending an email in Python? 
+->Emails are automated using Python's built-in libraries:
+
+
+*smtplib: Used to establish a connection with an email server (SMTP server) and send the message.
+
+*email package: Used to construct the actual message, including headers, body text, and attachments.
+
+35. What is the difference between synchronous and asynchronous API calls? 
+
+->*Synchronous: API calls are executed one after the other. The program blocks and waits for the first call to finish before starting the second.
+
+
+*Asynchronous: API calls are initiated, and the program continues executing other tasks without waiting for the response. When the response eventually arrives, a callback or future object handles it, greatly improving performance for I/O-bound tasks.
+
+Data Science and Machine Learning
+36. How do you clean a dataset using pandas? 
+->Dataset cleaning using Pandas involves several steps:
+
+*Handling Missing Values (NaN): Using methods like df.fillna() (to replace NaN with a value) or df.dropna() (to remove rows with NaN).
+*Removing Duplicates: Using df.drop_duplicates().
+*Type Conversion: Ensuring columns have the correct data type (e.g., converting strings to numeric).
+
+Handling Outliers/Inconsistencies: Applying filtering or transformations.
+
+37. What is TF-IDF and where is it used? 
+->TF-IDF stands for Term Frequency-Inverse Document Frequency. It is a numerical statistic used in Information Retrieval and Text Mining to reflect how important a word is to a document in a collection or corpus. It is used for tasks like text classification, summarizing, and building recommendation systems.
+
+38. How does a recommendation engine work? 
+->A recommendation engine works by predicting user preferences based on two main approaches:
+
+*Collaborative Filtering: Recommending items liked by users with similar historical preferences.
+*Content-Based Filtering: Recommending items similar to those a user has liked in the past.
+
+39. How do you evaluate a classification model? 
+->Classification models are evaluated using various metrics, including:
+
+*Accuracy: The ratio of correct predictions to total predictions.
+
+*Precision and Recall: Measures of correctness and completeness.
+
+*F1 Score: The harmonic mean of precision and recall.
+
+*Confusion Matrix: A table showing true positive, true negative, false positive, and false negative predictions.
+
+*ROC AUC Score: Area Under the Receiver Operating Characteristic curve.
+
+
+40. What is cosine similarity?Where have you used it? 
+->Cosine similarity is a measure of the similarity between two non-zero vectors in an inner product space, calculated as the cosine of the angle between them. It is primarily used to measure document similarity in text analysis and to determine the proximity of items in recommendation systems.
+
+41. What is the use of the TfidfVectorizer? 
+->The TfidfVectorizer (from scikit-learn) is used to convert raw text documents into a matrix of TF-IDF features. This process transforms human-readable text into a numerical format that machine learning algorithms can process.
+
+42. How would you classify a news headline as fake or real? 
+->Classifying fake or real news headlines involves a machine learning pipeline:
+
+*Data Preparation: Load a labeled dataset (headlines marked as real or fake).
+*Feature Extraction: Convert headlines into numerical features using TF-IDF (via TfidfVectorizer).
+*Model Training: Train a classification algorithm (like Logistic Regression or SVM) on the features.
+*Prediction: Use the trained model to predict the class (fake or real) of new headlines.
+
+43. How do you serialize a model in Python? 
+->Serializing a model means converting the trained machine learning model object into a byte stream (a file) that can be saved to disk and loaded later without retraining. The most common way to do this in Python is by using the pickle library or the scikit-learn specific library joblib.
+
+Testing and Deployment
+44. What is the purpose of pytest and unittest? 
+->pytest and unittest are the two primary frameworks used for writing and running tests in Python. They ensure that the code behaves as expected and help prevent bugs when changes are made. unittest is built into the Python standard library, while pytest is a popular third-party tool known for its simple syntax.
+
+45. How do you measure test coverage in Python? 
+->Test coverage is measured by determining the percentage of source code executed while the tests are running. This is done using specialized tools like coverage.py.
+
+46. What is coverage.py and how do you use it? 
+->coverage.py is a tool used to measure code coverage of Python programs.
+Use: It is run from the command line (e.g., coverage run -m pytest) to execute your test suite, and then coverage report is run to generate a summary showing which lines were executed and which were missed.
+
+47. How do you use Git in a collaborative project? 
+->In a collaborative project, Git is used for:
+
+*Branching: Creating separate branches (e.g., feature branches) for isolated development.
+
+*Merging/Pull Requests: Merging completed work back into the main branch.
+
+*Conflict Resolution: Handling differing changes made by team members to the same file.
+
+48. How would you deploy a Python project on Streamlit Cloud? 
+->Deployment on Streamlit Cloud is simple:
+
+1)Push the project code (including the requirements.txt file listing dependencies) to a public GitHub repository.
+
+2)Go to the Streamlit Cloud website and select the option to "Deploy an app."
+
+3)Point Streamlit Cloud to the specific repository and file. Streamlit then automatically builds and hosts the application.
+
+49. What's the difference between a virtual environment and Docker? 
+->*Virtual Environment: Isolates Python dependencies (libraries) for a single project. It solves dependency conflicts between different Python projects on the same machine.
+*Docker: Creates a complete, isolated operating environment (a container) that packages the application code plus all system libraries, configurations, and dependencies. It ensures the application runs exactly the same way everywhere.
+
+50. How do you schedule a Python script to run daily? 
+->Scripts are scheduled using operating system tools:
+
+
+*Windows: Use the Task Scheduler.
+
+*Linux/macOS: Use Cron jobs.
+
+*Cloud/Servers: Use professional tools like Apache Airflow, Prefect, or cloud services like AWS Lambda/Azure Functions.
